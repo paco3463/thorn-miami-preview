@@ -143,8 +143,10 @@
     }[k];
     if (P && !sessionStorage.getItem('thorn-pop')) {
       const [kk, h, p, a, b, img] = P;
-      pop.innerHTML = `<img src="/thorn-miami-preview/assets/img/${img}-400.webp" alt="" width="200" height="300"><div class="bd"><div class="k">${kk}</div><h3>${h}</h3><p>${p}</p>
-        <div class="row"><a class="btn sm ${a[2] || ''}" href="${a[1]}?src=popup-${k}">${a[0]}</a><a class="btn sm" href="${b[1]}?src=popup-${k}">${b[0]}</a><button class="no" type="button">Not now</button></div></div>`;
+      const glue = t => t.split(' · ').map(x => /\d/.test(x) && x.length <= 15 ? `<span class="nw">${x}</span>` : x).join('\u00a0· ');   // '6–9 PM' stays on one line
+      pop.innerHTML = `<img src="/thorn-miami-preview/assets/img/${img}-400.webp" alt="" width="200" height="300"><div class="bd"><div class="k">${glue(kk)}</div><h3>${h}</h3><p>${p}</p>
+        <div class="row"><a class="btn sm ${a[2] || ''}" href="${a[1]}?src=popup-${k}">${a[0]}</a><a class="btn sm" href="${b[1]}?src=popup-${k}">${b[0]}</a></div></div>
+        <button class="no" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
       setTimeout(() => { pop.classList.add('show'); track('popup_view', { popup: k }); }, qs.get('pop') ? 50 : 6000);
       pop.addEventListener('click', e => {
         if (e.target.closest('.no')) { pop.classList.remove('show'); track('popup_close', { popup: k }); }
